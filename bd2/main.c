@@ -13,7 +13,7 @@ typedef struct {
     int zochidToo;
 } Ail;
 
-// Функцийн прототипүүд
+
 int zovTooAvah(const char *asuult, int dood, int deed);
 void morUnshih(const char *asuult, char *utga, int khemjee);
 void failaasAchaalah(Ail *jagsaalt, int *too);
@@ -55,7 +55,7 @@ int main() {
     return 0;
 }
 
-// 9. Буруу оролтод унахгүй бүхэл тоо унших
+
 int zovTooAvah(const char *asuult, int dood, int deed) {
     char mor[128];
     int utga;
@@ -70,7 +70,7 @@ int zovTooAvah(const char *asuult, int dood, int deed) {
     }
 }
 
-// Зайтай текст (нэр, хаяг) аюулгүй унших
+
 void morUnshih(const char *asuult, char *utga, int khemjee) {
     while (1) {
         printf("%s", asuult);
@@ -82,7 +82,7 @@ void morUnshih(const char *asuult, char *utga, int khemjee) {
     }
 }
 
-// 8. Файлаас өгөгдөл ачаалах
+
 void failaasAchaalah(Ail *jagsaalt, int *too) {
     FILE *fp = fopen(FAIL_ZAM, "r");
     if (fp == NULL) return;
@@ -99,7 +99,6 @@ void failaasAchaalah(Ail *jagsaalt, int *too) {
     fclose(fp);
 }
 
-// 8. Файл руу өгөгдөл хадгалах
 void faildKhadgalah(const Ail *jagsaalt, int too) {
     FILE *fp = fopen(FAIL_ZAM, "w");
     if (fp == NULL) {
@@ -112,7 +111,7 @@ void faildKhadgalah(const Ail *jagsaalt, int too) {
     fclose(fp);
 }
 
-// 7. Заагчаар struct массив болон тоолуурыг өөрчилж айл нэмэх
+
 void ailNemeh(Ail *jagsaalt, int *too) {
     if (*too >= MAX_AIL) {
         printf("Жагсаалт дүүрсэн байна!\n");
@@ -133,7 +132,7 @@ void ailNemeh(Ail *jagsaalt, int *too) {
     printf("Амжилттай бүртгэгдлээ!\n");
 }
 
-// Бүх айлын жагсаалт хэвлэх
+
 void jagsaaltKharah(const Ail *jagsaalt, int too) {
     if (too == 0) {
         printf("Бүртгэлтэй айл алга байна.\n");
@@ -147,7 +146,7 @@ void jagsaaltKharah(const Ail *jagsaalt, int too) {
     }
 }
 
-// 4 & 5. string.h ашиглан нэрээр хайх
+
 void nereerKhaikh(const Ail *jagsaalt, int too) {
     if (too == 0) {
         printf("Хайх өгөгдөл алга байна.\n");
@@ -167,7 +166,7 @@ void nereerKhaikh(const Ail *jagsaalt, int too) {
     if (!oldson) printf("'%s' нэртэй айл олдсонгүй.\n", khaikhNer);
 }
 
-// 5. Золгох өдрөөр өсөхөөр эрэмбэлэх
+
 void odoroorErembeleh(Ail *jagsaalt, int too) {
     if (too < 2) {
         printf("Эрэмбэлэхэд хангалттай өгөгдөл алга.\n");
@@ -186,13 +185,12 @@ void odoroorErembeleh(Ail *jagsaalt, int too) {
     jagsaaltKharah(jagsaalt, too);
 }
 
-// 6. Рекурс функцээр нийт зочдын тоог олох
+
 int niitZochidRec(const Ail *jagsaalt, int index) {
     if (index < 0) return 0;
     return jagsaalt[index].zochidToo + niitZochidRec(jagsaalt, index - 1);
 }
 
-// Хүнсний нийт тооцоо харуулах
 void khunsniiTootsoo(const Ail *jagsaalt, int too) {
     int niitZochid = niitZochidRec(jagsaalt, too - 1);
     int niitBuuz = niitZochid * 15;
